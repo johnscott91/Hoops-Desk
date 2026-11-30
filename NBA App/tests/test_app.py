@@ -138,6 +138,27 @@ class AppTest(unittest.TestCase):
         self.assertEqual(d["top"], d["findings"][:5])
         print(f"\n  brief: {len(d['findings'])} findings; lead: {d['headline']}")
 
+    def test_game_analysis(self):
+        L = self.get_json("/api/games")
+        self.assertGreater(len(L["items"]), 0, f"no analyses; errors={L['errors']}")
+        self.assertEqual(L["errors"], [])
+        for item in L["items"]:
+            g = self.get_json(f"/api/game?id={item['id']}")
+            self.assertTrue(g["ready"])
+            w, l = g["teams"][g["winner"]], g["teams"]["away" if g["winner"] == "home" else "home"]
+            self.assertGreater(w["score"], l["score"])
+            self.assertEqual(sum(w["quarters"]), w["score"], "quarters don't add up")
+            self.assertTrue(g["headline"] and g["summary"] and g["unfolding"] and g["standouts"])
+            # every player's points add up to the team score
+            self.assertEqual(sum(p.get("pts", 0) for p in g["box"][g["winner"]]), w["score"])
+            # the lead tracker ends at the final score
+            self.assertEqual(g["flow"][-1][1:], [g["teams"]["away"]["score"], g["teams"]["home"]["score"]])
+            for text in [g["headline"], g["summary"], *g["unfolding"]]:
+                self.assertNotIn("' ", text.replace("s' ", ""), f"bad possessive: {text}")
+        print(f"\n  game analysis: {len(L['items'])} games on {L['date']} checked")
+        self.assertEqual(self.status("/api/game?id=abc"), 400)
+        self.assertEqual(self.status("/api/games?date=bad"), 400)
+
     def test_install_files(self):
         code, ct, body = self.get("/manifest.webmanifest")
         self.assertEqual(json.loads(body)["display"], "standalone")

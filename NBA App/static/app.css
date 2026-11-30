@@ -176,6 +176,50 @@ h2{font-size:26px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var
 .bsec .stand td{white-space:normal}
 .reports-h{margin-top:8px}
 
+/* game analysis */
+.glinks{display:flex;gap:16px;flex-wrap:wrap}
+.glink.an{color:var(--acc)}
+.glist{display:grid;gap:0}
+.gitem{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.gitem:hover h3{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px}
+.gitem h3{font-size:18px;line-height:1.25;margin:0 0 4px}
+.gitem p{margin:0;color:var(--ink2);font-size:15px}
+.gsc{display:flex;flex-direction:column;font-variant-numeric:tabular-nums;font-size:15px;color:var(--ink2);white-space:nowrap}
+.gsc .w{color:var(--ink);font-weight:700}
+@media(max-width:560px){.gitem{grid-template-columns:minmax(0,1fr)}.gsc{flex-direction:row;gap:12px}}
+.back{display:inline-block;font-weight:600;font-size:15px;margin-bottom:14px;text-decoration:none}
+.back:hover{text-decoration:underline}
+.ghead h1{font-size:clamp(30px,4.4vw,46px);margin:14px 0 8px;text-wrap:balance}
+.ghead .deck{font-size:18px;color:var(--ink2);margin:0 0 26px;max-width:70ch}
+.gboard{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin-top:14px;padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.gside{display:flex;align-items:center;gap:12px}
+.gside:last-child{flex-direction:row-reverse;text-align:right}
+.gside img{width:48px;height:48px;object-fit:contain}
+.gside b{display:block;font-size:17px;line-height:1.2}
+.gside span{font-size:13px;color:var(--ink2)}
+.gside strong{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(34px,5vw,52px);line-height:1;margin-left:auto;color:var(--ink2)}
+.gside:last-child strong{margin-left:0;margin-right:auto}
+.gside.w strong{color:var(--ink)}
+.gfinal{font-size:13px;font-weight:700;color:var(--ink2);text-transform:uppercase}
+@media(max-width:560px){.gboard{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.gfinal{display:none}.gside img{width:30px;height:30px}.gside b{font-size:14px}.gside strong{font-size:34px}}
+.gcols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px 44px}
+@media(max-width:880px){.gcols{grid-template-columns:minmax(0,1fr)}}
+.gcols section,.boxes{margin-bottom:28px}
+.gul{margin:0;padding-left:20px}
+.gul li{margin:6px 0;max-width:68ch}
+.stars{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin-bottom:10px}
+.star{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.star b{font-size:16px}
+.star p{margin:4px 0 0;font-size:14.5px;color:var(--ink2)}
+.fig{position:relative}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:12px 'Libre Franklin',sans-serif;fill:var(--ink2);paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.flow{min-height:220px;height:220px;background:var(--panel);border-radius:8px}
+.fig.flow svg text{font-size:12px}
+.stand td.hi{font-weight:700;color:var(--ink)}
+.box tr.dnp td{color:var(--ink2);font-style:italic}
+.boxes h3{margin:18px 0 6px}
+
 /* phone panel */
 .phone{border:1px solid var(--rule);border-radius:10px;padding:14px 16px;background:var(--panel);font-size:15px}
 .phone p{margin:0 0 10px}

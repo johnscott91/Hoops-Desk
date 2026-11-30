@@ -17,6 +17,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 import briefs
 import feeds
+import games
 import scores
 from teams import team_list
 
@@ -71,6 +72,16 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(scores.get_standings(force))
             if path == "/api/brief":
                 return self._json(briefs.get_brief(force))
+            if path == "/api/games":
+                day = query.get("date", [None])[0]
+                if day is not None and not (len(day) == 8 and day.isdigit()):
+                    return self._json({"error": "date must be YYYYMMDD"}, 400)
+                return self._json(games.get_games(day, force))
+            if path == "/api/game":
+                try:
+                    return self._json(games.get_game(query.get("id", [""])[0], force))
+                except ValueError as e:
+                    return self._json({"error": str(e)}, 400)
             if path == "/api/info":
                 return self._json(INFO)
             if path == "/api/news":
@@ -124,7 +135,7 @@ def lan_ip():
 
 def warm_cache():
     for fn in (lambda: feeds.get_items("news"), lambda: feeds.get_items("articles"), feeds.get_podcasts,
-               scores.get_scores, scores.get_standings, briefs.get_brief):
+               scores.get_scores, scores.get_standings, briefs.get_brief, games.get_games):
         try:
             fn()
         except Exception as e:

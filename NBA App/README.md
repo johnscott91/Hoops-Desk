@@ -42,7 +42,7 @@ app like this); that needs an account you create.
 | News      | ESPN, CBS Sports, Yahoo Sports                                   |
 | Articles  | SB Nation, The Guardian, New York Times                          |
 | Podcasts  | 7 NBA shows; press Play to listen in the bar at the bottom       |
-| Analysis  | The **Daily Brief** (below), then every `.html` report in `../Analysis` |
+| Analysis  | The **Daily Brief**, an in-depth **analysis of every finished game**, then every `.html` report in `../Analysis` |
 
 ## Analysis that writes itself
 
@@ -51,6 +51,15 @@ app like this); that needs an account you create.
   races for the top seed, 6th place and the last play-in spot, and teams whose record doesn't
   match their scoring margin. Each finding is scored, so the most important one leads. It's
   rebuilt every 15 minutes and works anywhere the app runs, including Render.
+- **Game analysis** (`games.py`, `/api/games`, `/api/game?id=`): every finished game gets its own
+  in-depth page, built from ESPN's box score and play-by-play: a headline and summary, how it
+  unfolded (halftime, best quarter, biggest runs, largest leads and deficits, lead changes and
+  ties, the last five minutes, win-probability low point), why the winner won (four factors plus
+  threes, paint, transition and bench, ranked by their worth in points, and the stat the loser
+  won), standouts (Hollinger game score, double-doubles and other feats), what it means
+  (records, standings, streaks, season series), a lead-tracker chart, quarter scores, team stats
+  and full box scores. Open one from **Game analysis** on any final in Scores, a final chip on
+  Today, or the list in the Analysis tab.
 - **Morning report** (written by Claude): a scheduled Claude task runs each morning, reads
   `python ../scripts/daily_context.py`, picks the 3–4 biggest storylines, checks them against the
   sources, writes a full report into `../Analysis/`, and pushes it to GitHub (so Render publishes
@@ -82,6 +91,7 @@ server.py      web server and API (/api/scores, /api/standings, /api/news, /api/
                /api/podcasts, /api/analysis, /api/teams, /api/info)
 scores.py      scores and standings from ESPN's public scoreboard and standings data
 briefs.py      the Daily Brief: ranked findings computed from scores and standings
+games.py       per-game analysis from each game's box score and play-by-play
 feeds.py       fetches, parses (RSS + Atom), cleans, de-duplicates and caches the feeds
 teams.py       the 30 teams and the words used to tag stories with them
 sources.json   the feed list
