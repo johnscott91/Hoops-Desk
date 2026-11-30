@@ -125,6 +125,19 @@ class AppTest(unittest.TestCase):
         for c in d["conferences"]:
             self.assertEqual([t["seed"] for t in c["teams"]], list(range(1, 16)))
 
+    def test_brief(self):
+        known = {t["abbr"] for t in self.get_json("/api/teams")}
+        d = self.get_json("/api/brief")
+        self.assertTrue(d["headline"])
+        self.assertLessEqual(len(d["top"]), 5)
+        scores_ = [f["score"] for f in d["findings"]]
+        self.assertEqual(scores_, sorted(scores_, reverse=True), "findings not ranked")
+        for f in d["findings"]:
+            self.assertTrue(f["title"] and f["text"])
+            self.assertTrue(set(f["teams"]) <= known, f)
+        self.assertEqual(d["top"], d["findings"][:5])
+        print(f"\n  brief: {len(d['findings'])} findings; lead: {d['headline']}")
+
     def test_install_files(self):
         code, ct, body = self.get("/manifest.webmanifest")
         self.assertEqual(json.loads(body)["display"], "standalone")
@@ -141,6 +154,15 @@ class UnitTest(unittest.TestCase):
         self.assertEqual(tag_teams("Lakers beat the Celtics"), ["BOS", "LAL"])
         self.assertEqual(tag_teams("the heat index is high"), [])
         self.assertIn("PHI", tag_teams("Sixers rally late"))
+
+    def test_brief_helpers(self):
+        import briefs
+        self.assertEqual(briefs._ordinal(1), "1st")
+        self.assertEqual(briefs._ordinal(11), "11th")
+        self.assertEqual(briefs._ordinal(22), "22nd")
+        self.assertEqual(briefs._gap({"w": 14, "l": 6}, {"w": 12, "l": 7}), 1.5)
+        self.assertEqual(briefs._parse_rec("12-7"), (12, 7))
+        self.assertIsNone(briefs._parse_rec(""))
 
     def test_duration(self):
         self.assertEqual(feeds.fmt_duration("3725"), "1 hr 2 min")

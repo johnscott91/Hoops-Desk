@@ -15,6 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
+import briefs
 import feeds
 import scores
 from teams import team_list
@@ -68,6 +69,8 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json({"error": str(e)}, 400)
             if path == "/api/standings":
                 return self._json(scores.get_standings(force))
+            if path == "/api/brief":
+                return self._json(briefs.get_brief(force))
             if path == "/api/info":
                 return self._json(INFO)
             if path == "/api/news":
@@ -121,7 +124,7 @@ def lan_ip():
 
 def warm_cache():
     for fn in (lambda: feeds.get_items("news"), lambda: feeds.get_items("articles"), feeds.get_podcasts,
-               scores.get_scores, scores.get_standings):
+               scores.get_scores, scores.get_standings, briefs.get_brief):
         try:
             fn()
         except Exception as e:

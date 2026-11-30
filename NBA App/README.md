@@ -42,7 +42,21 @@ app like this); that needs an account you create.
 | News      | ESPN, CBS Sports, Yahoo Sports                                   |
 | Articles  | SB Nation, The Guardian, New York Times                          |
 | Podcasts  | 7 NBA shows; press Play to listen in the bar at the bottom       |
-| Analysis  | Every `.html` report in `../Analysis` (e.g. the LeBron James report) |
+| Analysis  | The **Daily Brief** (below), then every `.html` report in `../Analysis` |
+
+## Analysis that writes itself
+
+- **Daily Brief** (`briefs.py`, `/api/brief`): Hoops Desk analyzes the latest scores and standings
+  on its own: upsets, thrillers and blowouts, winning and losing streaks, team of the week, the
+  races for the top seed, 6th place and the last play-in spot, and teams whose record doesn't
+  match their scoring margin. Each finding is scored, so the most important one leads. It's
+  rebuilt every 15 minutes and works anywhere the app runs, including Render.
+- **Morning report** (written by Claude): a scheduled Claude task runs each morning, reads
+  `python ../scripts/daily_context.py`, picks the 3–4 biggest storylines, checks them against the
+  sources, writes a full report into `../Analysis/`, and pushes it to GitHub (so Render publishes
+  it). The rules it follows are in `../scripts/DAILY_REPORT.md`; the look comes from
+  `../scripts/templates/daily_report_template.html`. It runs while the Claude app is open on this
+  PC; if the PC is off at report time, it runs the next time the app opens.
 
 Search and the team menu filter every tab. Click a team tag on any story to filter by that team.
 Feeds are cached for 10 minutes (podcasts 30); **Refresh** fetches them again right away.
@@ -67,6 +81,7 @@ If a source can't be reached, the app says so under that list and shows everythi
 server.py      web server and API (/api/scores, /api/standings, /api/news, /api/articles,
                /api/podcasts, /api/analysis, /api/teams, /api/info)
 scores.py      scores and standings from ESPN's public scoreboard and standings data
+briefs.py      the Daily Brief: ranked findings computed from scores and standings
 feeds.py       fetches, parses (RSS + Atom), cleans, de-duplicates and caches the feeds
 teams.py       the 30 teams and the words used to tag stories with them
 sources.json   the feed list

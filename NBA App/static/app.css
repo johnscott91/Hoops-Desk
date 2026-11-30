@@ -158,6 +158,24 @@ h2{font-size:26px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var
 .legend i.pi{border-top:2px dashed var(--ink2)}
 @media(max-width:600px){.stand .wide{display:none}.stand{font-size:14px}.stand th,.stand td{padding:8px 4px}}
 
+/* daily brief */
+.brief{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:20px clamp(16px,3vw,28px) 24px;margin:8px 0 34px}
+.brief h2.bh{border:0;padding:0;font-size:clamp(28px,3.6vw,40px);margin:8px 0 10px}
+.bdeck{font-size:18px;margin:0;max-width:62ch}
+.lead-list{margin-top:16px}
+.topf{list-style:none;margin:0;padding:0}
+.topf li{padding:12px 0;border-top:1px solid var(--rule)}
+.topf b{font-size:17px;line-height:1.3}
+.topf p{margin:3px 0 0;color:var(--ink2);font-size:15.5px;max-width:72ch}
+.topf.small b{font-size:15.5px}
+.topf.small p{font-size:14.5px}
+.side .topf.small li:first-child{border-top:0;padding-top:4px}
+.bsecs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px 40px;margin-top:26px}
+.bsec h3{font-size:16px;margin:0 0 4px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.bsec .topf li:first-child{border-top:0}
+.bsec .stand td{white-space:normal}
+.reports-h{margin-top:8px}
+
 /* phone panel */
 .phone{border:1px solid var(--rule);border-radius:10px;padding:14px 16px;background:var(--panel);font-size:15px}
 .phone p{margin:0 0 10px}

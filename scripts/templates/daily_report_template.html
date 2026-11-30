@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- TITLE: 2-5 words naming the main storyline, e.g. "Jazz Stun the Suns". Hoops Desk lists reports by this. -->
+<title>REPORT TITLE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121211);--ink:light-dark(#151514,#f1efe9);--ink2:light-dark(#57534c,#bdb8ae);
+--rule:light-dark(#e3e0d9,#2d2b28);--panel:light-dark(#f6f4ef,#1b1a18);
+--acc:light-dark(#d4531a,#f27c40);--good:light-dark(#2f7a45,#6fc28a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Libre Franklin',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:880px;margin:0 auto}
+.tint{background:var(--panel)}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(24px,3vw,32px);margin:0 0 12px}
+h3{font-size:18px;margin:22px 0 6px}
+.kicker{color:var(--acc);font-weight:700;font-size:15px;margin:0 0 10px}
+.deck{font-size:19px;color:var(--ink2);max-width:62ch;margin:14px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));margin:26px 0 0;border-top:2px solid var(--ink)}
+.fg{padding:12px 16px 4px 0}
+.fg b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(28px,4vw,38px);line-height:1.1;white-space:nowrap}
+.fg span{font-size:14px;color:var(--ink2)}
+p{max-width:68ch}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap;font-variant-numeric:tabular-nums}
+th{font-weight:600;color:var(--ink2);border-bottom:2px solid var(--ink)}
+th:first-child,td:first-child{text-align:left}
+.take{border-left:4px solid var(--acc);padding:4px 0 4px 16px;margin:18px 0}
+.sources{font-size:14px;color:var(--ink2)}
+.sources li{margin:4px 0}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:6px 5px}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <p class="kicker">Morning Report, DAY, MONTH DATE, YEAR</p>
+  <!-- H1: the finding, as a sentence-style headline -->
+  <h1>HEADLINE THAT STATES THE MAIN FINDING</h1>
+  <!-- DECK: 1-2 sentences, under 220 characters; Hoops Desk shows it as the summary -->
+  <p class="deck">ONE OR TWO SENTENCES ON WHY THIS MATTERS TODAY.</p>
+  <!-- FIGS: 3-4 key numbers that carry the story -->
+  <div class="figs">
+    <div class="fg"><b>00</b><span>what this number is</span></div>
+    <div class="fg"><b>00</b><span>what this number is</span></div>
+    <div class="fg"><b>00</b><span>what this number is</span></div>
+  </div>
+</div></header>
+
+<!-- STORYLINES: 3 to 4 sections, most important first. Each: an h2 that states its point,
+     2-4 short paragraphs, numbers from the data, and a .take paragraph with the analysis. -->
+<section class="band tint"><div class="wrap">
+  <h2>STORYLINE 1 HEADING THAT STATES ITS POINT</h2>
+  <p>Paragraph.</p>
+  <p class="take">What it means / what to watch.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>STORYLINE 2</h2>
+  <p>Paragraph.</p>
+</div></section>
+
+<!-- OPTIONAL TABLE: e.g. a playoff-race or last-night table -->
+<section class="band tint"><div class="wrap">
+  <h2>BY THE NUMBERS</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Team</th><th>W-L</th><th>GB</th><th>L10</th></tr></thead>
+    <tbody><tr><td>Team</td><td>0-0</td><td>-</td><td>0-0</td></tr></tbody>
+  </table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>What to watch next</h2>
+  <ul><li>Upcoming game or question.</li></ul>
+</div></section>
+
+<footer class="band tint"><div class="wrap sources">
+  <b>Sources</b>
+  <ul>
+    <li><a href="https://www.espn.com/nba/">Link to every article, game page or source used</a></li>
+  </ul>
+  <p>Written by Claude for Hoops Desk from ESPN scores and standings and the linked reporting. Numbers as of DATE.</p>
+</div></footer>
+
+</body>
+</html>

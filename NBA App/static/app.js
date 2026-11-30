@@ -1,7 +1,7 @@
 {
 // ------------------------------------------------------------------ state
 const S = {news: null, articles: null, podcasts: null, analysis: null, teams: [], q: '', team: '', show: '', playing: null,
-  todayScores: null, scores: null, scoreDate: '', standings: null, info: null, qrSvg: ''};
+  todayScores: null, scores: null, scoreDate: '', standings: null, info: null, qrSvg: '', brief: null};
 const VIEWS = ['today', 'scores', 'standings', 'news', 'articles', 'podcasts', 'analysis'];
 const $ = sel => document.querySelector(sel);
 const view = $('#view');
@@ -30,7 +30,7 @@ function load(force) {
   btn.textContent = 'Refreshing…';
   const jobs = [
     ['news', '/api/news' + r], ['articles', '/api/articles' + r],
-    ['podcasts', '/api/podcasts' + r], ['analysis', '/api/analysis']
+    ['podcasts', '/api/podcasts' + r], ['analysis', '/api/analysis'], ['brief', '/api/brief' + r]
   ].map(([key, url]) => getJSON(url)
     .then(d => { S[key] = d; })
     .catch(e => { S[key] = {items: [], errors: [{source: key, error: e.message}]}; })
@@ -234,6 +234,7 @@ function vToday() {
   return `${strip}<div class="today">
     <section><h2>Latest</h2>${main}${problems('news')}</section>
     <aside class="side">
+      ${briefTeaser()}
       <section class="sec"><h2>New episodes</h2>${list(p && p.slice(0, 5), e => episode(e, false), 'episodes')}<p class="more"><a href="#podcasts">All podcasts →</a></p></section>
       <section class="sec"><h2>Long reads</h2>${list(a && a.slice(0, 6), i => story(i, 'compact'), 'articles')}<p class="more"><a href="#articles">All articles →</a></p></section>
       <section class="sec"><h2>Our analysis</h2>${list(r && r.slice(0, 3), report, 'analysis')}</section>
@@ -261,11 +262,60 @@ function vPodcasts() {
   return head('Podcasts', arr, 'episode') + chips + list(arr, e => episode(e, true), 'episodes') + problems('podcasts');
 }
 
+// ------------------------------------------------------------------ daily brief
+function briefFindings() {
+  const b = S.brief;
+  if (!b || !b.findings) return null;
+  const q = S.q.trim().toLowerCase();
+  return b.findings.filter(f => (!S.team || f.teams.includes(S.team)) &&
+    (!q || `${f.title} ${f.text}`.toLowerCase().includes(q)));
+}
+
+const findingLi = f => `<li><b>${esc(f.title)}</b><p>${esc(f.text)}</p>${tags(f.teams)}</li>`;
+
+function briefTeaser() {
+  const f = briefFindings();
+  if (!f) return '';
+  return `<section class="sec"><h2>Today's brief</h2>
+    ${f.length ? `<ol class="topf small">${f.slice(0, 3).map(x => `<li><b>${esc(x.title)}</b><p>${esc(x.text)}</p></li>`).join('')}</ol>` : emptyMsg('findings')}
+    <p class="more"><a href="#analysis">Full brief →</a></p></section>`;
+}
+
+function vBrief() {
+  const b = S.brief;
+  if (!b) return `<section class="brief">${skeleton(6)}</section>`;
+  if (b.error || !b.findings) return `<section class="brief"><p class="empty">The daily brief isn't available right now. Try Refresh.</p></section>`;
+  const f = briefFindings();
+  const top = f.slice(0, 5), rest = f.slice(5);
+  const groups = {};
+  rest.forEach(x => (groups[x.section] = groups[x.section] || []).push(x));
+  const resDay = b.results_date ? new Date(b.results_date + 'T12:00:00').toLocaleDateString(undefined, {weekday: 'long', month: 'short', day: 'numeric'}) : '';
+  const results = (b.results || []).filter(r => !S.team || r.winner === S.team || r.loser === S.team);
+  const week = b.week || [];
+  const weekRows = week.length > 8 ? [...week.slice(0, 5), null, ...week.slice(-3)] : week;
+  return `<section class="brief">
+    <div class="meta"><span class="src">Daily Brief</span><span>Written automatically from scores and standings, updated ${esc(ago(b.updated))}</span></div>
+    <h2 class="bh">${esc(top[0] ? top[0].title : 'Nothing on this filter today')}</h2>
+    ${top[0] ? `<p class="bdeck">${esc(top[0].text)}</p>${tags(top[0].teams)}` : ''}
+    ${top.length > 1 ? `<ol class="topf lead-list">${top.slice(1).map(findingLi).join('')}</ol>` : ''}
+    ${Object.keys(groups).length ? `<div class="bsecs">${Object.entries(groups).map(([sec, xs]) =>
+      `<div class="bsec"><h3>${esc(sec)}</h3><ul class="topf small">${xs.map(findingLi).join('')}</ul></div>`).join('')}</div>` : ''}
+    <div class="bsecs">
+      <div class="bsec"><h3>Results${resDay ? ', ' + esc(resDay) : ''}</h3>${results.length ? `<table class="stand"><tbody>${results.map(r =>
+        `<tr><td class="tl"><b>${esc(r.w_name)}</b> over ${esc(r.l_name)}</td><td>${esc(r.score)}${r.ot ? ' OT' : ''}</td></tr>`).join('')}</tbody></table>` : emptyMsg('results')}</div>
+      <div class="bsec"><h3>Last 7 days</h3>${weekRows.length ? `<table class="stand"><thead><tr><th class="tl">Team</th><th>W-L</th><th>Margin</th></tr></thead><tbody>${weekRows.map(r => r === null
+        ? '<tr><td class="tl" colspan="3">…</td></tr>'
+        : `<tr${S.team === r.abbr ? ' class="me"' : ''}><td class="tl">${esc(r.name)}</td><td>${r.w}-${r.l}</td><td class="${r.margin >= 0 ? 'up' : 'down'}">${r.margin > 0 ? '+' : ''}${r.margin}</td></tr>`).join('')}</tbody></table>` : emptyMsg('games')}</div>
+    </div>
+  </section>`;
+}
+
 function vAnalysis() {
   const arr = items('analysis');
-  return head('Analysis', arr, 'report') +
+  return `<div class="page-head"><h1>Analysis</h1></div>${vBrief()}
+    <h2 class="reports-h">Reports</h2>` +
     (arr === null || arr === undefined ? skeleton(3) : arr.length ? `<div class="reports">${arr.map(report).join('')}</div>` : emptyMsg('reports')) +
-    `<p class="note">Reports saved in the NBA folder's Analysis folder show up here automatically.</p>`;
+    `<p class="note">In-depth reports saved in the NBA folder's Analysis folder show up here automatically, including the morning report Claude writes.</p>`;
 }
 
 // ------------------------------------------------------------------ render + routing

@@ -1,6 +1,7 @@
 """Scores and standings from ESPN's public JSON endpoints."""
 import json
 import re
+from datetime import datetime, timedelta, timezone
 
 from feeds import CACHE, _now, fetch, safe_url
 
@@ -75,7 +76,10 @@ def get_scores(date=None, force=False):
         return {"date": day, "games": games, "live": any(g["state"] == "in" for g in games),
                 "updated": _now()}
 
-    return CACHE.get(("scores", date or "today"), SCORES_TTL, build, force)
+    # Days that ended two or more days ago don't change; keep them much longer.
+    old = (datetime.now(timezone.utc) - timedelta(days=2)).strftime("%Y%m%d")
+    ttl = 6 * 3600 if date and date <= old else SCORES_TTL
+    return CACHE.get(("scores", date or "today"), ttl, build, force)
 
 
 def _int(v, default=0):
@@ -83,6 +87,13 @@ def _int(v, default=0):
         return int(float(v))
     except (TypeError, ValueError):
         return default
+
+
+def _float(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
 
 
 def get_standings(force=False):
@@ -109,6 +120,9 @@ def get_standings(force=False):
                     "home": s.get("Home", ""),
                     "road": s.get("Road", ""),
                     "diff": s.get("differential", ""),
+                    "pf": _float(s.get("avgPointsFor")),
+                    "pa": _float(s.get("avgPointsAgainst")),
+                    "conf": conf.get("name", ""),
                 })
             rows.sort(key=lambda r: (r["seed"], -r["w"]))
             confs.append({"name": conf.get("name", ""), "teams": rows})
