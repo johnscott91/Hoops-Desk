@@ -1,0 +1,217 @@
+{
+  "checks": {
+    "G": {
+      "sum": 1638,
+      "career_row": 1638,
+      "ok": true
+    },
+    "MP": {
+      "sum": 61547,
+      "career_row": 61547,
+      "ok": true
+    },
+    "PTS": {
+      "sum": 43718,
+      "career_row": 43718,
+      "ok": true
+    },
+    "TRB": {
+      "sum": 12206,
+      "career_row": 12206,
+      "ok": true
+    },
+    "AST": {
+      "sum": 12125,
+      "career_row": 12125,
+      "ok": true
+    },
+    "season_count_match": true
+  },
+  "career": {
+    "seasons": 24,
+    "g": 1638,
+    "pts": 43718,
+    "trb": 12206,
+    "ast": 12125,
+    "ppg": 26.7,
+    "rpg": 7.5,
+    "apg": 7.4,
+    "per": 26.6,
+    "ts_pct": 0.59,
+    "ws": 278.2,
+    "vorp": 159.1,
+    "po_g": 302,
+    "po_ppg": 28.2,
+    "po_rpg": 8.9,
+    "po_apg": 7.2
+  },
+  "peaks": {
+    "pts": {
+      "season": "2005-06",
+      "value": 31.4,
+      "age": 21
+    },
+    "per": {
+      "season": "2008-09",
+      "value": 31.7,
+      "age": 24
+    },
+    "ws": {
+      "season": "2008-09",
+      "value": 20.3,
+      "age": 24
+    },
+    "bpm": {
+      "season": "2008-09",
+      "value": 13.1,
+      "age": 24
+    },
+    "vorp": {
+      "season": "2008-09",
+      "value": 11.7,
+      "age": 24
+    },
+    "ts_pct": {
+      "season": "2013-14",
+      "value": 0.649,
+      "age": 29
+    },
+    "ast": {
+      "season": "2019-20",
+      "value": 10.2,
+      "age": 35
+    }
+  },
+  "seasons_25ppg": 20,
+  "seasons_25ppg_age35plus": [
+    "2019-20",
+    "2020-21",
+    "2021-22",
+    "2022-23",
+    "2023-24"
+  ],
+  "record_broken_in": "2022-23",
+  "passed_40k_in": "2023-24",
+  "threes": {
+    "fg3a_2003_2010": 4.3,
+    "fg3a_2018_2025": 6.2,
+    "peak_fg3a": {
+      "season": "2021-22",
+      "value": 8.0,
+      "age": 37
+    }
+  },
+  "games_missed": {
+    "first_15_avg_g": 76.2,
+    "lal_avg_g": 59.9
+  },
+  "stints": [
+    {
+      "stint": "Cleveland (1st)",
+      "seasons": "2003-04\u20132009-10",
+      "n_seasons": 7,
+      "g": 548,
+      "ppg": 27.8,
+      "rpg": 7.0,
+      "apg": 7.0,
+      "ws": 103.4,
+      "avg_per": 26.9,
+      "po_g": 71
+    },
+    {
+      "stint": "Miami",
+      "seasons": "2010-11\u20132013-14",
+      "n_seasons": 4,
+      "g": 294,
+      "ppg": 26.9,
+      "rpg": 7.6,
+      "apg": 6.7,
+      "ws": 65.3,
+      "avg_per": 29.6,
+      "po_g": 87
+    },
+    {
+      "stint": "Cleveland (2nd)",
+      "seasons": "2014-15\u20132017-18",
+      "n_seasons": 4,
+      "g": 301,
+      "ppg": 26.1,
+      "rpg": 7.7,
+      "apg": 8.0,
+      "ws": 50.9,
+      "avg_per": 27.3,
+      "po_g": 81
+    },
+    {
+      "stint": "LA Lakers",
+      "seasons": "2018-19\u20132025-26",
+      "n_seasons": 8,
+      "g": 479,
+      "ppg": 25.9,
+      "rpg": 7.7,
+      "apg": 7.9,
+      "ws": 57.3,
+      "avg_per": 24.1,
+      "po_g": 63
+    },
+    {
+      "stint": "Philadelphia",
+      "seasons": "2026-27",
+      "n_seasons": 1,
+      "g": 16,
+      "ppg": 17.4,
+      "rpg": 6.9,
+      "apg": 6.8,
+      "ws": 1.4,
+      "avg_per": 19.3,
+      "po_g": 0
+    }
+  ],
+  "age_bands": [
+    {
+      "band": "19\u201324",
+      "g_per_season": 78.7,
+      "ppg": 27.5,
+      "apg": 6.7,
+      "mpg": 40.6,
+      "per": 26.2,
+      "ws48": 0.213
+    },
+    {
+      "band": "25\u201329",
+      "g_per_season": 74.0,
+      "ppg": 27.5,
+      "apg": 7.1,
+      "mpg": 38.2,
+      "per": 29.9,
+      "ws48": 0.285
+    },
+    {
+      "band": "30\u201334",
+      "g_per_season": 71.2,
+      "ppg": 26.3,
+      "apg": 8.1,
+      "mpg": 36.4,
+      "per": 27.1,
+      "ws48": 0.215
+    },
+    {
+      "band": "35\u201339",
+      "g_per_season": 58.8,
+      "ppg": 27.0,
+      "apg": 8.0,
+      "mpg": 35.2,
+      "per": 24.7,
+      "ws48": 0.171
+    },
+    {
+      "band": "40+",
+      "g_per_season": 48.7,
+      "ppg": 22.2,
+      "apg": 7.6,
+      "mpg": 33.9,
+      "per": 21.6,
+      "ws48": 0.141
+    }
+  ]
+}

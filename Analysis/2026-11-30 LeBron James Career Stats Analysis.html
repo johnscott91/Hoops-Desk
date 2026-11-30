@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeBron James Career</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a sports desk's career retrospective, dense and exact
+   IDEA the back of a trading card blown up: one career line, every season's numbers
+   PICTURE cumulative regular-season points rising past Kareem's record, team stints as a ribbon underneath
+   COLOUR white / near-black, basketball orange leads the marks, team colours only on the stint ribbon
+   TYPE Anton for figures and titles, Libre Franklin for text (matches the NFL and US Open reports)
+   LAYOUT title and four figures across the top, the career chart full width below; small multiples 2x2, then tables */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121211);--ink:light-dark(#151514,#f1efe9);--ink2:light-dark(#57534c,#bdb8ae);
+--rule:light-dark(#e3e0d9,#2d2b28);--panel:light-dark(#f6f4ef,#1b1a18);
+--acc:light-dark(#d4531a,#f27c40);--accf:light-dark(#f6c4a6,#5a2e17);
+--cle:light-dark(#860038,#c9507a);--mia:light-dark(#2a2a2a,#d9d4c9);--lal:light-dark(#552583,#ad86dc);--phi:light-dark(#006bb6,#55a8ea)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Libre Franklin',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.005em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);max-width:22ch}
+h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:10px}
+.deck{font-size:17px;color:var(--ink2);max-width:66ch;margin:14px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:0;margin:28px 0 8px;border-top:2px solid var(--ink)}
+.fg{padding:12px 16px 4px 0}
+.fg b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(30px,4vw,42px);line-height:1.1;white-space:nowrap}
+.fg span{font-size:14px;color:var(--ink2)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#hero{height:clamp(340px,46vw,470px)}
+svg text{font:13px 'Libre Franklin',sans-serif;fill:var(--ink2);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg .big{font-family:Anton,Impact,sans-serif;fill:var(--ink)}
+svg .rib{fill:#fff;stroke:none;font-weight:700;font-size:12px}
+.note{font-size:14px;color:var(--ink2);margin:6px 0 0}
+.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30em),1fr));gap:4px 48px;margin:0;padding:0;list-style:none}
+.finds li{padding:14px 0;border-top:1px solid var(--rule)}
+.finds b{color:var(--ink)}
+.tint{background:var(--panel)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.mini h3{margin:0;font-size:16px;font-weight:700}
+.mini p{margin:2px 0 0;font-size:14px;color:var(--ink2)}
+.mini .fig{min-height:190px;height:190px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{font-weight:600;color:var(--ink2);border-bottom:2px solid var(--ink)}
+th:first-child,td:first-child{text-align:left}
+td{font-variant-numeric:tabular-nums}
+td.hi{color:var(--acc);font-weight:700}
+tr.ip td{color:var(--ink2);font-style:italic}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:baseline}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:32px 48px;align-items:start}
+.bars{display:grid;gap:14px}
+.br .lab{display:flex;justify-content:space-between;font-size:14px;color:var(--ink2)}
+.br .row{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3.4em;align-items:center;gap:8px;font-size:13.5px;margin-top:3px}
+.br .tr{height:12px;background:var(--rule);border-radius:2px;overflow:hidden}
+.br .fl{height:100%;background:var(--ink2)}
+.br .po .fl{background:var(--acc)}
+.br .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{font-size:14px;color:var(--ink2)}
+footer a{color:inherit}
+@media(max-width:700px){.grid2,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <h1>24 seasons, 43,718 points, and the first real decline</h1>
+  <p class="deck">LeBron James scored at a 25-a-night pace into his late 30s and became the NBA's all-time scorer in 2022-23. Two seasons past 40, the numbers have finally turned: 20.9 points per game in 2025-26 and 17.4 so far in 2026-27, his first season in Philadelphia.</p>
+  <div class="figs" id="figs"></div>
+  <div class="fig" id="hero"><svg aria-label="Cumulative regular-season points by season, crossing Kareem Abdul-Jabbar's record of 38,387 in 2022-23"></svg></div>
+  <p class="note">Running total of regular-season points at the end of each season. The ribbon shows his team for each stretch. 2026-27 is in progress (16 games).</p>
+</div></header>
+
+<section class="band tint"><div class="wrap">
+  <h2>What the numbers say</h2>
+  <ul class="finds" id="finds"></ul>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>He got more efficient as he aged, until 40</h2>
+  <p class="deck" style="margin:0 0 24px">Scoring held steady for two decades while his shooting efficiency climbed. Availability is what wore down first. Peak season marked in each panel; hollow dots are 2026-27 so far.</p>
+  <div class="grid2">
+    <div class="mini"><h3>Points per game</h3><p>Above 25 in 20 of 23 full seasons</p><div class="fig" id="m-pts"><svg></svg></div></div>
+    <div class="mini"><h3>True shooting %</h3><p>Accounts for 3s and free throws</p><div class="fig" id="m-ts"><svg></svg></div></div>
+    <div class="mini"><h3>Player efficiency rating</h3><p>League average is 15</p><div class="fig" id="m-per"><svg></svg></div></div>
+    <div class="mini"><h3>Games played</h3><p>Full seasons only; 82-game schedule except 2011-12 (66) and 2019-20/2020-21</p><div class="fig" id="m-g"><svg></svg></div></div>
+  </div>
+</div></section>
+
+<section class="band tint"><div class="wrap cols">
+  <div>
+    <h2>By age: the late-30s scorer</h2>
+    <p class="deck" style="margin:0 0 18px">From 35 to 39 he scored 27.0 a game, nearly matching the 27.5 of his early 20s, in fewer minutes. Value per minute (PER, win shares per 48) peaked from 25 to 29.</p>
+    <div class="scroll"><table id="t-age"></table></div>
+  </div>
+  <div>
+    <h2>By team</h2>
+    <p class="deck" style="margin:0 0 18px">Miami was his most efficient stretch; the first Cleveland run produced the most total value.</p>
+    <div class="scroll"><table id="t-team"></table></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+  <div>
+    <h2>Playoffs: bigger numbers came from bigger minutes</h2>
+    <p class="deck" style="margin:0">In 302 playoff games he averaged 28.2 points, 8.9 rebounds and 7.2 assists, up from 26.7, 7.5 and 7.4 in the regular season. But he played 3.6 more minutes a night. Per 36 minutes his playoff scoring was slightly lower, and his rebounding was higher.</p>
+  </div>
+  <div class="bars" id="bars"></div>
+</div></section>
+
+<section class="band tint"><div class="wrap">
+  <h2>Every season</h2>
+  <p class="deck" style="margin:0 0 18px">Regular season. Orange marks his career best in each column. <span style="white-space:nowrap">★</span> marks a Finals MVP season.</p>
+  <div class="scroll"><table id="t-all"></table></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  Source: <a href="https://www.basketball-reference.com/players/j/jamesle01.html">Basketball-Reference, LeBron James</a>. Pulled November 30, 2026. Season totals were checked against the page's career row (games, minutes, points, rebounds and assists all match). Team and age splits are weighted by games and minutes, not averages of season averages. 2026-27 is in progress and is included in career totals. Awards on the page: 4 MVPs, 4 titles, 4 Finals MVPs, 22 All-Star selections, 21 All-NBA teams.
+</div></footer>
+
+<script>
+{
+const D = [{"season":"2003-04","sy":2003,"age":19,"team":"CLE","g":79,"mp":39.5,"pts":20.9,"trb":5.5,"ast":5.9,"fg3a":2.7,"ts":0.488,"per":18.3,"ws":5.1,"bpm":1.7,"cum":1654,"po_g":0,"ip":false},{"season":"2004-05","sy":2004,"age":20,"team":"CLE","g":80,"mp":42.4,"pts":27.2,"trb":7.4,"ast":7.2,"fg3a":3.9,"ts":0.554,"per":25.7,"ws":14.3,"bpm":8.5,"cum":3829,"po_g":0,"ip":false},{"season":"2005-06","sy":2005,"age":21,"team":"CLE","g":79,"mp":42.5,"pts":31.4,"trb":7.0,"ast":6.6,"fg3a":4.8,"ts":0.568,"per":28.1,"ws":16.3,"bpm":9.0,"cum":6307,"po_g":13,"ip":false},{"season":"2006-07","sy":2006,"age":22,"team":"CLE","g":78,"mp":40.9,"pts":27.3,"trb":6.7,"ast":6.0,"fg3a":4.0,"ts":0.552,"per":24.5,"ws":13.7,"bpm":8.1,"cum":8439,"po_g":20,"ip":false},{"season":"2007-08","sy":2007,"age":23,"team":"CLE","g":75,"mp":40.4,"pts":30.0,"trb":7.9,"ast":7.2,"fg3a":4.8,"ts":0.568,"per":29.1,"ws":15.2,"bpm":10.8,"cum":10689,"po_g":13,"ip":false},{"season":"2008-09","sy":2008,"age":24,"team":"CLE","g":81,"mp":37.7,"pts":28.4,"trb":7.6,"ast":7.2,"fg3a":4.7,"ts":0.591,"per":31.7,"ws":20.3,"bpm":13.1,"cum":12993,"po_g":14,"ip":false},{"season":"2009-10","sy":2009,"age":25,"team":"CLE","g":76,"mp":39.0,"pts":29.7,"trb":7.3,"ast":8.6,"fg3a":5.1,"ts":0.604,"per":31.1,"ws":18.5,"bpm":11.7,"cum":15251,"po_g":11,"ip":false},{"season":"2010-11","sy":2010,"age":26,"team":"MIA","g":79,"mp":38.8,"pts":26.7,"trb":7.5,"ast":7.0,"fg3a":3.5,"ts":0.594,"per":27.3,"ws":15.6,"bpm":8.0,"cum":17362,"po_g":21,"ip":false},{"season":"2011-12","sy":2011,"age":27,"team":"MIA","g":62,"mp":37.5,"pts":27.1,"trb":7.9,"ast":6.2,"fg3a":2.4,"ts":0.605,"per":30.7,"ws":14.5,"bpm":10.8,"cum":19045,"po_g":23,"ip":false},{"season":"2012-13","sy":2012,"age":28,"team":"MIA","g":76,"mp":37.9,"pts":26.8,"trb":8.0,"ast":7.3,"fg3a":3.3,"ts":0.64,"per":31.6,"ws":19.3,"bpm":11.6,"cum":21081,"po_g":23,"ip":false},{"season":"2013-14","sy":2013,"age":29,"team":"MIA","g":77,"mp":37.7,"pts":27.1,"trb":6.9,"ast":6.3,"fg3a":4.0,"ts":0.649,"per":29.3,"ws":15.9,"bpm":8.7,"cum":23170,"po_g":20,"ip":false},{"season":"2014-15","sy":2014,"age":30,"team":"CLE","g":69,"mp":36.1,"pts":25.3,"trb":6.0,"ast":7.4,"fg3a":4.9,"ts":0.577,"per":25.9,"ws":10.4,"bpm":7.0,"cum":24913,"po_g":20,"ip":false},{"season":"2015-16","sy":2015,"age":31,"team":"CLE","g":76,"mp":35.6,"pts":25.3,"trb":7.4,"ast":6.8,"fg3a":3.7,"ts":0.588,"per":27.5,"ws":13.6,"bpm":8.9,"cum":26833,"po_g":21,"ip":false},{"season":"2016-17","sy":2016,"age":32,"team":"CLE","g":74,"mp":37.8,"pts":26.4,"trb":8.6,"ast":8.7,"fg3a":4.6,"ts":0.619,"per":27.0,"ws":12.9,"bpm":7.5,"cum":28787,"po_g":18,"ip":false},{"season":"2017-18","sy":2017,"age":33,"team":"CLE","g":82,"mp":36.9,"pts":27.5,"trb":8.6,"ast":9.1,"fg3a":5.0,"ts":0.621,"per":28.6,"ws":14.0,"bpm":8.7,"cum":31038,"po_g":22,"ip":false},{"season":"2018-19","sy":2018,"age":34,"team":"LAL","g":55,"mp":35.2,"pts":27.4,"trb":8.5,"ast":8.3,"fg3a":5.9,"ts":0.588,"per":25.6,"ws":7.2,"bpm":8.0,"cum":32543,"po_g":0,"ip":false},{"season":"2019-20","sy":2019,"age":35,"team":"LAL","g":67,"mp":34.6,"pts":25.3,"trb":7.8,"ast":10.2,"fg3a":6.3,"ts":0.577,"per":25.5,"ws":9.8,"bpm":8.3,"cum":34241,"po_g":21,"ip":false},{"season":"2020-21","sy":2020,"age":36,"team":"LAL","g":45,"mp":33.4,"pts":25.0,"trb":7.7,"ast":7.8,"fg3a":6.3,"ts":0.602,"per":24.2,"ws":5.6,"bpm":8.1,"cum":35367,"po_g":6,"ip":false},{"season":"2021-22","sy":2021,"age":37,"team":"LAL","g":56,"mp":37.2,"pts":30.3,"trb":8.2,"ast":6.2,"fg3a":8.0,"ts":0.619,"per":26.2,"ws":7.5,"bpm":7.6,"cum":37062,"po_g":0,"ip":false},{"season":"2022-23","sy":2022,"age":38,"team":"LAL","g":55,"mp":35.5,"pts":28.9,"trb":8.3,"ast":6.8,"fg3a":6.9,"ts":0.583,"per":23.9,"ws":5.6,"bpm":6.0,"cum":38652,"po_g":16,"ip":false},{"season":"2023-24","sy":2023,"age":39,"team":"LAL","g":71,"mp":35.3,"pts":25.7,"trb":7.3,"ast":8.3,"fg3a":5.1,"ts":0.63,"per":23.7,"ws":8.5,"bpm":6.4,"cum":40474,"po_g":5,"ip":false},{"season":"2024-25","sy":2024,"age":40,"team":"LAL","g":70,"mp":34.9,"pts":24.4,"trb":7.8,"ast":8.2,"fg3a":5.7,"ts":0.604,"per":22.7,"ws":7.7,"bpm":5.6,"cum":42184,"po_g":5,"ip":false},{"season":"2025-26","sy":2025,"age":41,"team":"LAL","g":60,"mp":33.2,"pts":20.9,"trb":6.1,"ast":7.2,"fg3a":4.1,"ts":0.594,"per":20.8,"ws":5.4,"bpm":3.5,"cum":43440,"po_g":10,"ip":false},{"season":"2026-27","sy":2026,"age":42,"team":"PHI","g":16,"mp":32.3,"pts":17.4,"trb":6.9,"ast":6.8,"fg3a":3.9,"ts":0.58,"per":19.3,"ws":1.4,"bpm":4.1,"cum":43718,"po_g":0,"ip":true}];
+const SUM = {"checks":{"G":{"sum":1638,"career_row":1638,"ok":true},"MP":{"sum":61547,"career_row":61547,"ok":true},"PTS":{"sum":43718,"career_row":43718,"ok":true},"TRB":{"sum":12206,"career_row":12206,"ok":true},"AST":{"sum":12125,"career_row":12125,"ok":true},"season_count_match":true},"career":{"seasons":24,"g":1638,"pts":43718,"trb":12206,"ast":12125,"ppg":26.7,"rpg":7.5,"apg":7.4,"per":26.6,"ts_pct":0.59,"ws":278.2,"vorp":159.1,"po_g":302,"po_ppg":28.2,"po_rpg":8.9,"po_apg":7.2},"peaks":{"pts":{"season":"2005-06","value":31.4,"age":21},"per":{"season":"2008-09","value":31.7,"age":24},"ws":{"season":"2008-09","value":20.3,"age":24},"bpm":{"season":"2008-09","value":13.1,"age":24},"vorp":{"season":"2008-09","value":11.7,"age":24},"ts_pct":{"season":"2013-14","value":0.649,"age":29},"ast":{"season":"2019-20","value":10.2,"age":35}},"seasons_25ppg":20,"seasons_25ppg_age35plus":["2019-20","2020-21","2021-22","2022-23","2023-24"],"record_broken_in":"2022-23","passed_40k_in":"2023-24","threes":{"fg3a_2003_2010":4.3,"fg3a_2018_2025":6.2,"peak_fg3a":{"season":"2021-22","value":8.0,"age":37}},"games_missed":{"first_15_avg_g":76.2,"lal_avg_g":59.9},"stints":[{"stint":"Cleveland (1st)","seasons":"2003-04\u20132009-10","n_seasons":7,"g":548,"ppg":27.8,"rpg":7.0,"apg":7.0,"ws":103.4,"avg_per":26.9,"po_g":71},{"stint":"Miami","seasons":"2010-11\u20132013-14","n_seasons":4,"g":294,"ppg":26.9,"rpg":7.6,"apg":6.7,"ws":65.3,"avg_per":29.6,"po_g":87},{"stint":"Cleveland (2nd)","seasons":"2014-15\u20132017-18","n_seasons":4,"g":301,"ppg":26.1,"rpg":7.7,"apg":8.0,"ws":50.9,"avg_per":27.3,"po_g":81},{"stint":"LA Lakers","seasons":"2018-19\u20132025-26","n_seasons":8,"g":479,"ppg":25.9,"rpg":7.7,"apg":7.9,"ws":57.3,"avg_per":24.1,"po_g":63},{"stint":"Philadelphia","seasons":"2026-27","n_seasons":1,"g":16,"ppg":17.4,"rpg":6.9,"apg":6.8,"ws":1.4,"avg_per":19.3,"po_g":0}],"age_bands":[{"band":"19\u201324","g_per_season":78.7,"ppg":27.5,"apg":6.7,"mpg":40.6,"per":26.2,"ws48":0.213},{"band":"25\u201329","g_per_season":74.0,"ppg":27.5,"apg":7.1,"mpg":38.2,"per":29.9,"ws48":0.285},{"band":"30\u201334","g_per_season":71.2,"ppg":26.3,"apg":8.1,"mpg":36.4,"per":27.1,"ws48":0.215},{"band":"35\u201339","g_per_season":58.8,"ppg":27.0,"apg":8.0,"mpg":35.2,"per":24.7,"ws48":0.171},{"band":"40+","g_per_season":48.7,"ppg":22.2,"apg":7.6,"mpg":33.9,"per":21.6,"ws48":0.141}]};
+const full = D.filter(d => !d.ip);
+const last = D[D.length - 1];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => n.toLocaleString('en-US');
+const pct = v => v.toFixed(3).replace(/^0/, '');
+const TEAMC = {CLE:'var(--cle)', MIA:'var(--mia)', LAL:'var(--lal)', PHI:'var(--phi)'};
+const FMVP = ['2011-12','2012-13','2015-16','2019-20'];
+const C = SUM.career;
+
+// ---------- key figures
+const figs = [
+  [fmt(C.pts), 'career regular-season points, most in NBA history'],
+  [`${C.ppg} · ${C.rpg} · ${C.apg}`, 'career points, rebounds, assists per game'],
+  [String(C.ws), 'career win shares'],
+  [String(last.pts), `points per game in 2026-27, through ${last.g} games`]
+];
+document.getElementById('figs').innerHTML = figs.map(f => `<div class="fg"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
+
+// ---------- findings (derived from the data)
+const crossIdx = D.findIndex(d => d.cum > 38387);
+const pk = SUM.peaks;
+const rs36 = C.pts / 61547 * 36, po36 = C.po_ppg / 41.2 * 36;
+const finds = [
+  `<b>The record fell in ${D[crossIdx].season}.</b> He passed Kareem Abdul-Jabbar's 38,387 that season and 40,000 in ${SUM.passed_40k_in}. He's now at ${fmt(C.pts)}, ${fmt(C.pts - 38387)} past the old mark.`,
+  `<b>His peak was ${pk.per.season}, at age ${pk.per.age}.</b> That season was his career best in PER (${pk.per.value}), win shares (${pk.ws.value}), box plus-minus (${pk.bpm.value}) and VORP (${pk.vorp.value}). His best scoring season came earlier: ${pk.pts.value} a game in ${pk.pts.season}.`,
+  `<b>He scored 25+ a game in ${SUM.seasons_25ppg} of ${full.length} full seasons.</b> Five of those came after he turned 35 (${SUM.seasons_25ppg_age35plus[0]} to ${SUM.seasons_25ppg_age35plus.at(-1)}), including 30.3 at age 37.`,
+  `<b>Efficiency rose for a decade.</b> True shooting went from .488 as a rookie to a peak of ${pct(pk.ts_pct.value)} in ${pk.ts_pct.season}, and was still .630 at 39. His most assists per game (${pk.ast.value}) came at ${pk.ast.age}.`,
+  `<b>He moved out to the arc.</b> He took ${SUM.threes.fg3a_2003_2010} threes a game from 2003-04 to 2009-10 and ${SUM.threes.fg3a_2018_2025} from 2018-19 to 2024-25, peaking at ${SUM.threes.peak_fg3a.value.toFixed(1)} at age ${SUM.threes.peak_fg3a.age}.`,
+  `<b>Availability went first.</b> He averaged ${SUM.games_missed.first_15_avg_g} games a season over his first 15 seasons and ${SUM.games_missed.lal_avg_g} with the Lakers. The scoring drop came later: 24.4 at 40, 20.9 at 41, and ${last.pts} so far at ${last.age}. His ${last.per} PER this season is his lowest since his rookie year.`
+];
+document.getElementById('finds').innerHTML = finds.map(f => `<li>${f}</li>`).join('');
+
+// ---------- hero: cumulative points
+const hero = document.getElementById('hero'), hs = hero.querySelector('svg');
+const endX = d => d.ip ? d.sy + d.g / 82 : d.sy + 1;
+const drawHero = () => {
+  const W = hero.clientWidth, H = hero.clientHeight, nar = W < 560;
+  const m = {l: nar ? 34 : 48, r: nar ? 64 : 92, t: 20, b: 60};
+  const x0 = 2003, x1 = endX(last);
+  const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r);
+  const Y = v => m.t + (1 - v / 45000) * (H - m.t - m.b);
+  const P = [[x0, 0], ...D.map(d => [endX(d), d.cum])];
+  const line = P.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('');
+  let s = `<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".55"/><stop offset="1" stop-color="var(--acc)" stop-opacity=".08"/></linearGradient></defs>`;
+  [0, 10000, 20000, 30000, 40000].forEach(v => {
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/>`;
+    s += `<text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v ? v / 1000 + 'k' : '0'}</text>`;
+  });
+  s += `<path d="${line}L${X(x1)},${Y(0)}L${X(x0)},${Y(0)}Z" fill="url(#gf)"/>`;
+  s += `<path d="${line}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round"/>`;
+  // Kareem line + crossing
+  const ky = Y(38387), a = P[crossIdx], b = P[crossIdx + 1];
+  const cx = X(a[0] + (38387 - a[1]) / (b[1] - a[1]) * (b[0] - a[0]));
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${ky}" y2="${ky}" stroke="var(--ink)" stroke-dasharray="5 4" stroke-width="1.3"/>`;
+  s += `<text x="${m.l + 6}" y="${ky - 8}" style="fill:var(--ink)">${nar ? "Kareem's record, 38,387" : "Kareem Abdul-Jabbar's record, 38,387. Passed in " + D[crossIdx].season}</text>`;
+  s += `<circle cx="${cx}" cy="${ky}" r="5.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>`;
+  // summit
+  const lx = X(x1), ly = Y(last.cum);
+  s += `<circle cx="${lx}" cy="${ly}" r="6" fill="var(--acc)" stroke="var(--bg)" stroke-width="2"/>`;
+  s += `<text class="big" x="${lx + 10}" y="${ly + 8}" style="font-size:${nar ? 17 : 24}px">${fmt(last.cum)}</text>`;
+  s += `<text x="${lx + 10}" y="${ly + 26}">${nar ? 'pts' : 'points'}</text>`;
+  // stint ribbon
+  const st = [];
+  D.forEach(d => { const t = st.at(-1); if (t && t.team === d.team) t.b = endX(d); else st.push({team: d.team, a: d.sy, b: endX(d)}); });
+  const ry = Y(0) + 8;
+  st.forEach(t => {
+    const xa = X(t.a), xb = X(t.b), w = xb - xa;
+    s += `<rect x="${xa + 1}" y="${ry}" width="${Math.max(w - 2, 2)}" height="18" fill="${TEAMC[t.team]}" rx="2"/>`;
+    if (w > 34) s += `<text class="rib" x="${xa + w / 2}" y="${ry + 13}" text-anchor="middle" style="fill:var(--bg)">${t.team}</text>`;
+    else s += `<text x="${xb + 4}" y="${ry + 13}" style="font-weight:700;fill:${TEAMC[t.team]}">${t.team}</text>`;
+  });
+  const yrs = nar ? [2005, 2011, 2017, 2023] : [2004, 2008, 2012, 2016, 2020, 2024];
+  yrs.forEach(y => { s += `<text x="${X(y)}" y="${ry + 40}" text-anchor="middle">${y}</text>`; });
+  hs.innerHTML = s;
+};
+const roHero = new ResizeObserver(drawHero); roHero.observe(hero);
+
+// ---------- small multiples
+const mini = (id, key, lo, hi, f, rows) => {
+  const box = document.getElementById(id), sv = box.querySelector('svg');
+  const draw = () => {
+    const W = box.clientWidth, H = box.clientHeight;
+    const m = {l: 6, r: 50, t: 26, b: 22};
+    const X = v => m.l + (v - 2003) / (2026 - 2003) * (W - m.l - m.r);
+    const Y = v => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
+    const fr = rows.filter(d => !d.ip), ip = rows.find(d => d.ip);
+    const top = fr.reduce((a, d) => d[key] > a[key] ? d : a);
+    let s = `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="var(--rule)"/>`;
+    s += `<path d="${fr.map((d, i) => `${i ? 'L' : 'M'}${X(d.sy).toFixed(1)},${Y(d[key]).toFixed(1)}`).join('')}" fill="none" stroke="var(--ink2)" stroke-width="1.6"/>`;
+    fr.forEach(d => { s += `<circle cx="${X(d.sy)}" cy="${Y(d[key])}" r="${d === top ? 5 : 2.6}" fill="${d === top ? 'var(--acc)' : 'var(--ink2)'}"/>`; });
+    const lastF = fr.at(-1);
+    if (ip) {
+      s += `<line x1="${X(lastF.sy)}" y1="${Y(lastF[key])}" x2="${X(ip.sy)}" y2="${Y(ip[key])}" stroke="var(--ink2)" stroke-dasharray="3 3"/>`;
+      s += `<circle cx="${X(ip.sy)}" cy="${Y(ip[key])}" r="3.5" fill="var(--bg)" stroke="var(--ink2)" stroke-width="1.6"/>`;
+    }
+    const endD = ip || lastF;
+    s += `<text x="${X(endD.sy) + 8}" y="${Y(endD[key]) + 4}">${f(endD[key])}</text>`;
+    const tx = Math.min(Math.max(X(top.sy), m.l + 44), W - m.r - 44);
+    s += `<text x="${tx}" y="${Y(top[key]) - 10}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${f(top[key])} in ${top.season}</text>`;
+    s += `<text x="${m.l}" y="${H - 5}">2003-04</text><text x="${W - m.r}" y="${H - 5}" text-anchor="end">${endD.season}</text>`;
+    sv.innerHTML = s;
+  };
+  const ro = new ResizeObserver(draw); ro.observe(box);
+};
+mini('m-pts', 'pts', 16, 33, v => v.toFixed(1), D);
+mini('m-ts', 'ts', .47, .67, pct, D);
+mini('m-per', 'per', 17, 33, v => v.toFixed(1), D);
+mini('m-g', 'g', 40, 85, v => String(v), full);
+
+// ---------- tables
+const table = (id, head, rows) => {
+  document.getElementById(id).innerHTML = `<thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody>`;
+};
+table('t-age', ['Age', 'G/season', 'MPG', 'PPG', 'APG', 'PER', 'WS/48'],
+  SUM.age_bands.map(b => `<tr><td>${esc(b.band)}</td><td>${b.g_per_season}</td><td>${b.mpg}</td><td>${b.ppg}</td><td>${b.apg}</td><td>${b.per}</td><td>${pct(b.ws48)}</td></tr>`));
+const tc = {'Cleveland (1st)': 'cle', 'Miami': 'mia', 'Cleveland (2nd)': 'cle', 'LA Lakers': 'lal', 'Philadelphia': 'phi'};
+table('t-team', ['Team', 'Yrs', 'G', 'PPG', 'RPG', 'APG', 'PER', 'WS'],
+  SUM.stints.map(t => `<tr${t.stint === 'Philadelphia' ? ' class="ip"' : ''}><td><span class="sw" style="background:var(--${tc[t.stint]})"></span>${esc(t.stint)}</td><td>${t.n_seasons}</td><td>${t.g}</td><td>${t.ppg}</td><td>${t.rpg}</td><td>${t.apg}</td><td>${t.avg_per}</td><td>${t.ws}</td></tr>`));
+
+const cols = [['Season', 'season'], ['Age', 'age'], ['Tm', 'team'], ['G', 'g'], ['MP', 'mp'], ['PTS', 'pts'], ['TRB', 'trb'], ['AST', 'ast'], ['3PA', 'fg3a'], ['TS%', 'ts'], ['PER', 'per'], ['WS', 'ws'], ['BPM', 'bpm'], ['Total pts', 'cum'], ['Playoff G', 'po_g']];
+const best = {};
+['g', 'mp', 'pts', 'trb', 'ast', 'fg3a', 'ts', 'per', 'ws', 'bpm', 'po_g'].forEach(k => best[k] = Math.max(...full.map(d => d[k])));
+table('t-all', cols.map(c => c[0]), D.map(d => `<tr${d.ip ? ' class="ip"' : ''}>${cols.map(([, k]) => {
+  let v = d[k];
+  if (k === 'season') v = esc(v) + (FMVP.includes(d.season) ? ' ★' : '') + (d.ip ? ' (so far)' : '');
+  else if (k === 'ts') v = pct(v);
+  else if (k === 'cum') v = fmt(v);
+  else if (k === 'po_g') v = v || '–';
+  else if (['mp', 'pts', 'trb', 'ast', 'fg3a', 'per', 'ws', 'bpm'].includes(k)) v = Number(v).toFixed(1);
+  else v = esc(v);
+  return `<td${!d.ip && k in best && d[k] === best[k] ? ' class="hi"' : ''}>${v}</td>`;
+}).join('')}</tr>`));
+
+// ---------- playoff bars
+const pairs = [
+  ['Points per game', C.ppg, C.po_ppg, 1],
+  ['Minutes per game', 37.6, 41.2, 1],
+  ['Points per 36 minutes', rs36, po36, 1],
+  ['Rebounds per game', C.rpg, C.po_rpg, 1],
+  ['Assists per game', C.apg, C.po_apg, 1]
+];
+document.getElementById('bars').innerHTML = pairs.map(([lab, r, p]) => {
+  const mx = Math.max(r, p) * 1.08;
+  return `<div class="br"><div class="lab"><span>${lab}</span></div>
+    <div class="row"><span>Regular</span><div class="tr"><div class="fl" style="width:${r / mx * 100}%"></div></div><span class="v">${r.toFixed(1)}</span></div>
+    <div class="row po"><span>Playoffs</span><div class="tr"><div class="fl" style="width:${p / mx * 100}%"></div></div><span class="v">${p.toFixed(1)}</span></div></div>`;
+}).join('');
+}
+</script>
+</body>
+</html>

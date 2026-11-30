@@ -1,0 +1,13 @@
+# Render Blueprint for Hoops Desk (free web service).
+# In Render: New + > Blueprint > pick this repository.
+services:
+  - type: web
+    name: hoops-desk
+    runtime: python
+    plan: free
+    buildCommand: echo "No dependencies to install"
+    startCommand: cd "NBA App" && python server.py
+    healthCheckPath: /api/teams
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7

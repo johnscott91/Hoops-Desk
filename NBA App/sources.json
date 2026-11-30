@@ -1,0 +1,20 @@
+{
+  "feeds": [
+    {"name": "ESPN", "url": "https://www.espn.com/espn/rss/nba/news", "kind": "news"},
+    {"name": "CBS Sports", "url": "https://www.cbssports.com/rss/headlines/nba/", "kind": "news"},
+    {"name": "Yahoo Sports", "url": "https://sports.yahoo.com/nba/rss/", "kind": "news"},
+    {"name": "SB Nation", "url": "https://www.sbnation.com/rss/nba/index.xml", "kind": "articles"},
+    {"name": "The Guardian", "url": "https://www.theguardian.com/sport/nba/rss", "kind": "articles"},
+    {"name": "New York Times", "url": "https://rss.nytimes.com/services/xml/rss/nyt/ProBasketball.xml", "kind": "articles"}
+  ],
+  "podcasts": [
+    {"name": "The Zach Lowe Show", "url": "https://feeds.megaphone.fm/zach-lowe"},
+    {"name": "Hoop Collective", "url": "https://feeds.megaphone.fm/ESP4033296397"},
+    {"name": "NBA Today", "url": "https://feeds.megaphone.fm/ESP4224222588"},
+    {"name": "Dunc'd On", "url": "https://feeds.simplecast.com/JGGpY1xu"},
+    {"name": "The Bill Simmons Podcast", "url": "https://feeds.megaphone.fm/the-bill-simmons-podcast"},
+    {"name": "Mind the Game", "url": "https://rss.art19.com/mind-the-game"},
+    {"name": "The Draymond Green Show", "url": "https://rss.amperwave.net/v2/feed/audacynetwork/draymond-green"}
+  ],
+  "analysis_dirs": ["../Analysis"]
+}

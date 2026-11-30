@@ -1,0 +1,76 @@
+# Hoops Desk
+
+A local NBA app: live scores, standings, news, longer articles, podcast episodes you can play
+in the page, and the analysis reports from this NBA folder, all in one place.
+
+## Run it
+
+Double-click **Start Hoops Desk.bat**. It starts the app and opens http://localhost:8000
+in your browser. Close the black window to stop it.
+
+Or from a terminal in this folder:
+
+```
+python server.py                      # this PC only; opens the browser
+python server.py --lan                # this PC + phones on the same Wi-Fi
+python server.py --port 8080 --no-open
+```
+
+It needs only Python 3 (no installs) and an internet connection for the feeds.
+
+## Use it on your phone
+
+1. Start the app with **Start Hoops Desk.bat**. The first time, Windows Firewall asks whether
+   Python may accept connections: allow it on **Private networks** (your home Wi-Fi) only.
+2. On the PC, the Today page shows an **On your phone** box with a QR code and an address like
+   `http://192.168.1.20:8000`. The black window prints the same address.
+3. With the phone on the same Wi-Fi, scan the code with the camera (or type the address).
+4. Install it: on iPhone, Safari → Share → **Add to Home Screen**; on Android, Chrome → ⋮ →
+   **Add to Home screen**. It opens full screen with its own basketball icon.
+
+The phone only works while the PC is on and the app is running, and only on the same Wi-Fi.
+Using it anywhere would mean hosting it online (a free tier on a host such as Render works for an
+app like this); that needs an account you create.
+
+## What's in it
+
+| Tab       | What it shows                                                    |
+|-----------|------------------------------------------------------------------|
+| Today     | Score strip, top headline, latest news, new episodes, long reads, your analysis |
+| Scores    | Every game for a day (‹ › to change days); live games refresh every 30 seconds |
+| Standings | East and West, with the playoff (top 6) and play-in (7–10) lines |
+| News      | ESPN, CBS Sports, Yahoo Sports                                   |
+| Articles  | SB Nation, The Guardian, New York Times                          |
+| Podcasts  | 7 NBA shows; press Play to listen in the bar at the bottom       |
+| Analysis  | Every `.html` report in `../Analysis` (e.g. the LeBron James report) |
+
+Search and the team menu filter every tab. Click a team tag on any story to filter by that team.
+Feeds are cached for 10 minutes (podcasts 30); **Refresh** fetches them again right away.
+
+## Add or remove sources
+
+Edit `sources.json`; changes apply on the next Refresh, no restart needed.
+
+- News or article feed: add `{"name": "...", "url": "<RSS or Atom URL>", "kind": "news"}`
+  (or `"kind": "articles"`).
+- Podcast: add `{"name": "...", "url": "<podcast RSS URL>"}`. To find a show's feed URL, search
+  it on Apple Podcasts' lookup: `https://itunes.apple.com/search?media=podcast&term=<show name>`
+  and copy `feedUrl`.
+- Reports folder: `analysis_dirs` lists folders (relative to this one) whose reports appear
+  under Analysis.
+
+If a source can't be reached, the app says so under that list and shows everything else.
+
+## Files
+
+```
+server.py      web server and API (/api/scores, /api/standings, /api/news, /api/articles,
+               /api/podcasts, /api/analysis, /api/teams, /api/info)
+scores.py      scores and standings from ESPN's public scoreboard and standings data
+feeds.py       fetches, parses (RSS + Atom), cleans, de-duplicates and caches the feeds
+teams.py       the 30 teams and the words used to tag stories with them
+sources.json   the feed list
+static/        the app itself (index.html, app.css, app.js, manifest + icons for home-screen install)
+tools/         make_icons.py redraws the app icons
+tests/         python -m unittest discover tests -v   (uses the live feeds)
+```
